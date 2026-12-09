@@ -17,11 +17,12 @@
      --accent-ink (navy darkened for small text/buttons) ~5:1
      --accent / --sage / --grey are used for large type, lines and 3D only.
    ===================================================================== */
+@font-face{font-family:"Body";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("Tinos"),local("Times");size-adjust:110%}
 :root{--bg:#F0EAD6;--card:#FAF6EA;--ink:#1F1D1A;--accent:#1F3C88;--accent-ink:#1A3271;--sage:#8A9A86;--grey:#A39E93;--muted:#5F5A50;--text:#2E2B26;
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font:400 clamp(1.05rem,.35vw + 1rem,1.125rem)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:400 clamp(1.05rem,.35vw + 1rem,1.125rem)/1.6 "Body","Times New Roman",Times,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.locked{overflow:hidden;height:100vh}
 a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
