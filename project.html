@@ -13,9 +13,10 @@
 @font-face{font-family:"Body";src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif"),local("Tinos"),local("Times");size-adjust:110%}
 :root{--bg:#EAF3E3;--card:#FFFFFF;--ink:#12281B;--accent:#2F6B45;--accent-ink:#235334;--sage:#8FAE8A;--green:#5E9A55;--grey:#9DB39E;--muted:#4A6052;--text:#1E3126;--line:rgba(18,40,27,.16);--clay:#C07B45;
   --serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;--mono:"DM Mono",ui-monospace,Menlo,monospace;
-  --glass:#FFFFFF}
+  --glass:rgba(255,255,255,.93)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:linear-gradient(#EEF6E8,#E4F0DA 60%,#DDEBD2);scroll-behavior:smooth}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(images/bg-green-city.jpg) center/cover no-repeat}
 body{background:transparent;color:var(--text);font:400 clamp(1rem,.3vw + .95rem,1.1rem)/1.6 "Body","Times New Roman",Times,serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:var(--accent-ink)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px;border-radius:4px}
@@ -28,7 +29,7 @@ h1 em,h2 em,h3 em{color:var(--accent);font-style:italic}
 .mono,.eb{font:500 .72rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
 .eb{color:var(--accent-ink);display:inline-block;margin-bottom:.9rem}
 .eb:before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.6em;background:var(--accent);border-radius:50%;vertical-align:1px}
-.glass,.card{background:var(--glass);border:1px solid var(--line);border-radius:22px}
+.glass,.card{background:var(--glass);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:22px}
 .card{padding:1.4rem 1.5rem;transition:transform .35s,box-shadow .35s}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px -18px rgba(18,40,27,.5)}
 .card em{font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);font-style:normal}
@@ -188,14 +189,15 @@ footer{padding-bottom:15rem!important}
 .panel .card{background:#F4F9EF}
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:90;background:rgba(18,40,27,.86);display:none;place-items:center;padding:3vw;cursor:zoom-out}#lb.on{display:grid}#lb img{max-width:100%;max-height:92vh;border-radius:12px;background:#fff}
-.nogl @media(max-width:900px){
+@media(max-width:900px){
  .hgrid,.two2,.pnl,.vn{grid-template-columns:1fr}.g3,.rg{grid-template-columns:1fr 1fr}.sg{grid-template-columns:1fr 1fr}
  .jr{grid-template-columns:1fr 1fr}.jr:before{display:none}.br{grid-template-columns:6.5rem 1fr 4.2rem}.hm{grid-template-columns:5.5rem repeat(4,1fr)}.gr{grid-template-columns:5.5rem 1fr}
  .vstem{display:flex;overflow-x:auto;gap:.6rem;padding-bottom:.6rem}.vb{flex:0 0 4.8rem}.vtrack,.vph{display:none}.top nav a:nth-child(3){display:none}
  .ins{flex-direction:column;align-items:flex-start}}
 @media(max-width:560px){.g3,.rg{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.rv,.ln>span{opacity:1;transform:none}}
-@media print{#gl,</style>
+@media print{#bar,.top,#vine,#garden,#sun{display:none}}
+</style>
 </head>
 <body>
 <div id="ld"><b>Cooling <em>Darwin</em></b><div class="pb"><i id="pf"></i></div><p>Growing the city <span id="pn">0</span>%</p></div>
