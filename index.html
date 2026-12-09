@@ -51,10 +51,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent-ink);outline
 .hud button:hover span,.hud button:focus-visible span{opacity:1}
 #hudlabel{position:fixed;left:clamp(14px,2vw,26px);bottom:22px;z-index:40;color:var(--ink)}
 #hudlabel b{color:var(--accent-ink);font-weight:500}
-#snd{position:fixed;right:clamp(14px,3vw,36px);bottom:18px;z-index:40;display:flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--ink);border-radius:99px;background:var(--card);color:var(--ink);font:500 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .3s}
-#snd:hover{background:var(--bg)}
-#snd .bars{display:inline-flex;gap:2px;align-items:flex-end;height:11px}#snd .bars i{width:2px;background:var(--ink);height:3px;transition:height .3s}
-#snd[aria-pressed=true] .bars i{animation:eq 1s ease-in-out infinite}#snd[aria-pressed=true] .bars i:nth-child(2){animation-delay:.2s}#snd[aria-pressed=true] .bars i:nth-child(3){animation-delay:.4s}
 @keyframes eq{50%{height:11px}}
 
 /* ---------- loader ---------- */
@@ -111,7 +107,7 @@ mark{font-weight:600;background:linear-gradient(rgba(31,60,136,.2),rgba(31,60,13
 
 /* ---------- reduced motion + fallbacks ---------- */
 .rm .hl text{stroke-dashoffset:0;fill-opacity:1}.rm mark{background-size:100% 52%}
-.nogl #gl,.nogl #links,.nogl #scroller,.nogl .hud,.nogl #hudlabel,.nogl #snd,.nogl #loader{display:none}
+.nogl #gl,.nogl #links,.nogl #scroller,.nogl .hud,.nogl #hudlabel,.nogl #loader{display:none}
 .nogl #overlay{position:static;padding:90px 0 40px}.nogl .wp{position:static;visibility:visible;min-height:auto;padding:36px 28px}
 .nogl .wd{opacity:1!important;transform:none!important}.nogl .hl text{fill-opacity:1;stroke-dashoffset:0}.nogl mark{background-size:100% 52%}
 .nogl .wp-inner,.nogl .final .wp-inner{max-width:640px}.nogl .hint{display:none}
@@ -124,10 +120,9 @@ mark{font-weight:600;background:linear-gradient(rgba(31,60,136,.2),rgba(31,60,13
   .final .wp-inner{margin-top:0;padding:22px}
   .top nav a:not([data-keep]){display:none}
   .final .tags{display:none}.rows li{padding:5px 0}.rows li>span{font-size:.82rem;line-height:1.3}.rows b{font-size:.88rem}.note{font-size:.82rem}
-  #snd span.t{display:none}#snd{padding:10px 12px}
   .hud{height:34vh}.hud button span{display:none}
 }
-@media(prefers-reduced-motion:reduce){.hint i{animation:none;transform:none}#snd[aria-pressed=true] .bars i{animation:none}}
+@media(prefers-reduced-motion:reduce){.hint i{animation:none;transform:none}}
 </style>
 </head>
 <body class="locked">
@@ -149,7 +144,6 @@ mark{font-weight:600;background:linear-gradient(rgba(31,60,136,.2),rgba(31,60,13
 
 <nav class="hud" id="hud" aria-label="Waypoints"><div class="track"></div><div class="fill" id="hudfill"></div></nav>
 <p class="mono" id="hudlabel" aria-live="polite"></p>
-<button id="snd" aria-pressed="false" aria-label="Ambient sound, currently off"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">Sound off</span></button>
 
 <main id="overlay"></main>
 <div id="scroller" aria-hidden="true"></div>
@@ -235,7 +229,8 @@ const CONFIG={
   recognition:{
     label:'Recognition',
     headline:[[{t:'Recognition '},{t:'so far.',i:1}]],
-    rows:[{t:'UBC International Scholars Program (ISP) Scholarship',d:'2026 recipient.'},
+    rows:[{t:'Winner · Okanagan Engineering Competition (OEC) 2026',d:'Challenge: “Hollywood engineering.” Our team built a slingshot launcher for a glider.',href:'https://www.suo.ca/event/okanagan-engineering-competition-oec-engineering-consulting-competition/',hl:'Event ↗'},
+          {t:'UBC International Scholars Program (ISP) Scholarship',d:'2026 recipient.'},
           {t:'BCHacks 26 · Best First Hack Award',d:'Team award for Frankenstein (theme: Afterlife).'},
           {t:'World Render Challenge finalist',d:'Selected renders, 9th and 11th editions.'},
           {t:'Valedictorian, Summa Cum Laude',d:'Beijing SMIC School, weighted GPA 4.52.'},
@@ -516,7 +511,16 @@ function medalObj(){const g=new THREE.Group(),m=new THREE.Group();g.add(m);
   const st=new THREE.Shape();for(let i=0;i<10;i++){const a=i/10*6.2832+1.5708,r=i%2?.32:.82;i?st.lineTo(Math.cos(a)*r,Math.sin(a)*r):st.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
   const star=E(new THREE.ExtrudeGeometry(st,{depth:.1,bevelEnabled:false}),C.accent,1);star.position.z=.02;m.add(star);
   [[-.38,.3],[.38,-.3]].forEach(([x,r])=>{const rb=E(new THREE.PlaneGeometry(.55,1.7),x<0?C.accent:C.ink,1);rb.position.set(x,1.95,-.08);rb.rotation.z=r;m.add(rb)});
-  return {g,upd(t){m.rotation.y=Math.sin(t*.6)*.55;m.rotation.z=Math.sin(t*.4)*.05}}}
+  /* OEC 2026: slingshot launcher + glider */
+  const sl=new THREE.Group();sl.position.set(-.9,-2.55,0);sl.scale.setScalar(.8);g.add(sl);
+  sl.add(LS([V(0,-.95,0),V(0,-.1,0),V(0,-.1,0),V(-.42,.5,0),V(0,-.1,0),V(.42,.5,0)],C.ink,1));
+  const band=LS([V(-.42,.5,0),V(0,.5,0),V(0,.5,0),V(.42,.5,0)],C.accent,1);sl.add(band);
+  const gl=new THREE.Group();gl.add(LL([V(.5,0,0),V(-.35,.3,0),V(-.2,0,0),V(-.35,-.3,0)],C.accent,1));gl.add(LS([V(.5,0,0),V(-.5,0,0)],C.ink,1));sl.add(gl);
+  const arm=[V(-.42,.5,0),V(.42,.5,0)];
+  return {g,upd(t){m.rotation.y=Math.sin(t*.6)*.55;m.rotation.z=Math.sin(t*.4)*.05;
+    const ph=(t%4.6),pull=ph<1.1?ph/1.1:ph<1.25?1-(ph-1.1)/.15:0,u=ph<1.25?0:Math.min(1,(ph-1.25)/3.1),px=-.04-pull*.1,py=.5-pull*.45;
+    band.geometry.setFromPoints([arm[0],V(px,py,0),V(px,py,0),arm[1]]);
+    const gx=u?u*4.6:px,gy=u?.5+u*1.7-u*u*1.2:py;gl.position.set(gx,gy,0);gl.rotation.z=u?Math.atan2(1.7-2.4*u,4.6)-.1:Math.PI/2*.0+.35;gl.scale.setScalar(.7*(u>.9?1-(u-.9)*10:1));gl.visible=true}}}
 
 /* BEYOND: volleyball (setter, co-captain) + a TEDx speech bubble */
 function volleyObj(){const g=new THREE.Group(),ball=new THREE.Group();g.add(ball);
@@ -643,7 +647,7 @@ const bloom=$('#bloom');let lastPass=-1;
 function pulse(){ if(RM)return;
   gsap.fromTo(bloom,{opacity:0},{opacity:.9,duration:.12,ease:'power2.out',yoyo:true,repeat:1,overwrite:true});
   gsap.fromTo(FOG,{v:1},{v:.5,duration:.28,ease:'power2.out',yoyo:true,repeat:1,overwrite:true});
-  Snd.whoosh()}
+  }
 
 /* ---- text timelines: scrubbed to scroll; reversing scroll un-draws ---- */
 function buildTimelines(){
@@ -664,15 +668,6 @@ function buildTimelines(){
 const linksSvg=$('#links'),NS='http://www.w3.org/2000/svg';
 const conn=[];
 function buildLinks(){objs.forEach(o=>{const p=document.createElementNS(NS,'path');p.setAttribute('pathLength','1');p.style.strokeDasharray='1';p.style.strokeDashoffset='1';const c=document.createElementNS(NS,'circle');c.setAttribute('r','4');c.style.opacity='0';linksSvg.append(p,c);conn.push({o,p,c,seed:Math.random()*40-20})})}
-
-/* ---- ambient sound (off by default) ---- */
-const Snd={ctx:null,on:false,master:null,
-  start(){if(!this.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=this.ctx=new A(),m=this.master=c.createGain();m.gain.value=0;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;lp.connect(m);m.connect(c.destination);
-    [110,164.81,220,277.18].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type=i%2?'triangle':'sine';o.frequency.value=f;o.detune.value=(i-1.5)*5;g.gain.value=.16/(i+1);const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.05+i*.03;lg.gain.value=.05;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(lp);o.start();l.start()})}
-    this.ctx.resume();this.master.gain.cancelScheduledValues(0);this.master.gain.linearRampToValueAtTime(.35,this.ctx.currentTime+1.5)},
-  stop(){if(!this.ctx)return;this.master.gain.cancelScheduledValues(0);this.master.gain.linearRampToValueAtTime(0,this.ctx.currentTime+.6)},
-  whoosh(){if(!this.on||!this.ctx)return;const c=this.ctx,n=c.createBufferSource(),b=c.createBuffer(1,c.sampleRate*.5,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);n.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=.8;f.frequency.setValueAtTime(300,c.currentTime);f.frequency.exponentialRampToValueAtTime(2200,c.currentTime+.4);const g=c.createGain();g.gain.value=.12;n.connect(f);f.connect(g);g.connect(c.destination);n.start()}};
-const snd=$('#snd');snd.onclick=()=>{Snd.on=!Snd.on;snd.setAttribute('aria-pressed',Snd.on);snd.setAttribute('aria-label','Ambient sound, currently '+(Snd.on?'on':'off'));$('.t',snd).textContent=Snd.on?'Sound on':'Sound off';Snd.on?Snd.start():Snd.stop()};
 
 /* ---- interaction state ---- */
 const S={p:0},mouse={x:0,y:0,tx:0,ty:0},intro={k:RM?1:0};
