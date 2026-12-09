@@ -73,6 +73,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent-ink);outline
 .hl svg{display:block;width:calc(var(--fs)*var(--r));max-width:100%;height:auto;overflow:visible}
 .hl text{font-family:var(--serif);font-size:100px;fill:var(--ink);fill-opacity:0;stroke:var(--ink);stroke-width:1.3;stroke-dasharray:2600;stroke-dashoffset:2600;stroke-linejoin:round}
 .hl .em{fill:var(--accent);stroke:var(--accent);font-style:italic}
+.why-in{max-width:min(740px,56vw)!important}.why-in .hl{--fs:clamp(2.1rem,3.6vw,3.4rem);margin-bottom:12px}.why-in p{font-size:.96rem;line-height:1.52}.why-in p+p{margin-top:.7em}
 .wp-inner p{color:var(--text)}.wp.hero .wp-inner p{text-shadow:0 0 12px var(--bg),0 0 24px var(--bg)}.wp-inner .lab{font-weight:500}
 .wd{display:inline-block;will-change:transform,opacity}
 mark{font-weight:600;background:linear-gradient(rgba(31,60,136,.2),rgba(31,60,136,.2)) 0 90%/0% 52% no-repeat;color:var(--ink);padding:0 .12em;margin:0 -.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -115,6 +116,7 @@ mark{font-weight:600;background:linear-gradient(rgba(31,60,136,.2),rgba(31,60,13
 @media(max-width:760px){
   .wp{align-items:flex-start;padding:86px 22px 0 46px}.wp.tl,.wp.tr{justify-content:flex-start}
   .wp-inner{max-width:100%;padding:14px 16px;border-radius:18px}.wp.hero .wp-inner{padding:0}.hl{--fs:clamp(2.3rem,10.4vw,3.4rem);margin-bottom:12px}
+  .why-in{max-width:100%!important}.wp-inner.why-in p{font-size:.86rem;line-height:1.4}.why-in p+p{margin-top:.55em}.why-in .hl{--fs:clamp(1.5rem,7vw,2rem);margin-bottom:8px}
   .wp-inner p{font-size:1rem;line-height:1.5}.wp-inner .lab{margin-bottom:8px}
   .wp.hero{align-items:flex-end;padding-bottom:17vh}.hero .hl{--fs:clamp(3.8rem,19vw,6.4rem)}
   .final .wp-inner{margin-top:0;padding:22px}
@@ -181,7 +183,9 @@ const CONFIG={
   why:{
     label:'Why engineering',
     headline:[[{t:'Why does it work?'}],[{t:'Who is it '},{t:'for?',i:1}]],
-    body:['It started with physics. I was the kid who wanted to know **why things behave the way they do**, and I still prefer the reason behind a formula to the formula itself. Tutoring and co-founding the Angel Tutoring Project showed me where that understanding matters most: **making things that serve a community**. That is the engineering I want to do.'],
+    body:['It started with physics: I wanted to know **why things behave the way they do**. Today I am drawn to the intersection of **electronics, robotics, embedded systems and AI**. I find it fascinating that mathematical models and software can interact with physical hardware to create systems that **sense, respond and adapt** to their environments.',
+          'I also want what I build to have a purpose. Projects on **sustainable energy, heat-resilient communities and making AI accessible on older computers** showed me that engineering is not only technological advancement. It is finding practical ways to address real-world challenges.',
+          'I chose engineering because it combines what I enjoy most: **curiosity, mathematics, experimentation, creativity and problem-solving**. I do not yet know which field I will specialize in, but I want to keep exploring, building and understanding how the world works, and eventually use that knowledge to **create things that make a difference**.'],
     tags:['Electronics & circuit design','Robotics & embedded systems','Prototyping & product development']
   },
   journey:{
@@ -325,7 +329,7 @@ function buildDOM(){
     const sr=document.createElement('span');sr.className='sr';sr.textContent='Headshot of '+CONFIG.fullName;i.append(sr)}});
   /* 2 why engineering */
   const W=CONFIG.why;
-  addWP({cls:'tr',side:sideOf(2),aria:'Why engineering',build(i){lab(i,2,W.label);i.append(headline(W.headline));W.body.forEach(b=>i.append(para(b)));i.append(tagList(W.tags))}});
+  addWP({cls:'tr',side:sideOf(2),aria:'Why engineering',build(i){i.classList.add('why-in');lab(i,2,W.label);i.append(headline(W.headline));W.body.forEach(b=>i.append(para(b)))}});
   /* 3 journey (globe) */
   const J=CONFIG.journey;
   addWP({cls:'tl',side:sideOf(3),aria:'Journey from Beijing to Kelowna',build(i){
