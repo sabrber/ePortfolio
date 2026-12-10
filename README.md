@@ -33,7 +33,7 @@ The pages load Three.js, GSAP (About page only) and Google Fonts from CDNs, so t
 
 ## Things to edit
 
-- **Reflection video:** upload to YouTube or Vimeo, then paste the embed link into `data-src` on the `#vd` element in `reflection.html` (YouTube: Share → Embed, e.g. `https://www.youtube.com/embed/VIDEO_ID`).
+- **Reflection video:** `video/reflection.mp4` (with poster `video/reflection-poster.jpg`) plays directly on `reflection.html` through a `<video>` tag in `#vd`. To swap it, replace the file; to use YouTube instead, set `data-src` on `#vd` to the embed link.
 - **Design project video:** set in `project.html` (`#vd`, `data-src`) and the "Watch it on YouTube" link below it.
 - **About page text, links, skills, projects:** the `CONFIG` object near the top of the script in `index.html`.
 - **Search engines:** `index.html` contains `<meta name="robots" content="noindex, nofollow">` so the site is not indexed. Remove that line if you want it to appear in search results.
